@@ -1,0 +1,14 @@
+.md-tok-heading { color: var(--md-tok-heading, inherit); }
+.md-tok-quote { color: var(--md-tok-quote, inherit); }
+.md-tok-codeblock { color: var(--md-tok-codeblock, inherit); }
+.md-tok-code { color: var(--md-tok-code, inherit); }
+.md-tok-list { color: var(--md-tok-list, inherit); }
+.md-tok-bold { color: var(--md-tok-bold, inherit); }
+.md-tok-italic { color: var(--md-tok-italic, inherit); }
+.md-tok-link { color: var(--md-tok-link, inherit); }
+.md-tok-image { color: var(--md-tok-image, inherit); }
+.md-tok-hr { color: var(--md-tok-hr, inherit); }
+.md-tok-frontmatter { color: var(--md-tok-frontmatter, inherit); }
+.md-tok-svg-tag { color: var(--md-tok-svgTag, inherit); }
+.md-tok-svg-attr { color: var(--md-tok-svgAttr, inherit); }
+.md-tok-svg-str { color: var(--md-tok-svgString, inherit); }

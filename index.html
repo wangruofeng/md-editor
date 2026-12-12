@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>简墨 · Markdown 编辑器</title>
+<link rel="stylesheet" href="/style.css">
+<header>
+ <strong><i data-lucide="feather"></i>简墨</strong>
+ <input id="name" aria-label="文档名称" placeholder="未命名" maxlength="100">
+ <nav aria-label="视图"><button data-mode="edit" title="编辑"><i data-lucide="square-pen"></i>编辑</button><button data-mode="both" title="分栏"><i data-lucide="columns-2"></i>分栏</button><button data-mode="read" title="预览"><i data-lucide="eye"></i>预览</button></nav>
+ <button id="open" title="打开文件"><i data-lucide="folder-open"></i></button>
+ <input type="file" hidden accept=".md,.markdown,.txt">
+ <button id="save" title="下载 Markdown (⌘/Ctrl S)"><i data-lucide="download"></i><span>下载 MD</span></button>
+</header>
+<section><div id="tools"></div><button id="copy" title="复制 Markdown"><i data-lucide="copy"></i>复制源码</button></section>
+<main>
+ <div id="editor"><pre aria-hidden="true"></pre><textarea spellcheck="false" aria-label="Markdown 源码" placeholder="从这里开始写作…"></textarea></div>
+ <article aria-label="实时预览"></article>
+</main>
+<footer><span id="status" role="status"></span><span id="count"></span></footer>
+<script type="module" src="/main.js"></script>
+</html>
