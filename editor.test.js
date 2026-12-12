@@ -1,3 +1,4 @@
+import { findMatches, batchEdit } from './search.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { change, continuation, paragraph } from './formatting.js'
@@ -64,4 +65,24 @@ test('原始 HTML 和围栏中的标记均按文本展示', () => {
   const html = preview('<em>文字</em>\n\n```md\n- [x] 示例\n```').join('')
   assert.match(html, /&lt;em&gt;/)
   assert.doesNotMatch(html, /<em>|<input/)
+})
+
+test('字面查找支持中文、表情和 Markdown 特殊符号', () => {
+  assert.deepEqual(findMatches('山😀山山', '山'), [0, 3, 4])
+  assert.deepEqual(findMatches('**a** [a](b)', '**'), [0, 3])
+  assert.deepEqual(findMatches('a+b.*', '+b.*'), [1])
+  assert.deepEqual(findMatches('不匹配', ''), [])
+  assert.deepEqual(findMatches('aaa', 'aa'), [0])
+})
+
+test('大小写切换不偏移 Unicode 选区', () => {
+  assert.deepEqual(findMatches('İaA', 'a'), [1, 2])
+  assert.deepEqual(findMatches('İaA', 'a', true), [1])
+})
+
+test('批量替换只处理原文匹配，支持删除与美元符号', () => {
+  const text = '甲山\n**山山**乙'
+  const hits = findMatches(text, '山')
+  assert.equal(apply(text, batchEdit(text, hits, 1, '')), '甲\n****乙')
+  assert.equal(apply(text, batchEdit(text, hits, 1, '山$&')), '甲山$&\n**山$&山$&**乙')
 })

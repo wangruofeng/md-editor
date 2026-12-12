@@ -1,5 +1,9 @@
 import {
   createIcons,
+  Search,
+  CaseSensitive,
+  ArrowUp,
+  ArrowDown,
   SquarePen,
   Columns2,
   Eye,
@@ -38,6 +42,7 @@ import {
   Plus,
 } from 'lucide'
 import { tokenizeMarkdown } from './mdSourceHighlight'
+import { setupSearch } from './search'
 import { change, continuation, paragraph } from './formatting'
 import { connectScroll, preview } from './preview'
 import sample from './sample.md?raw'
@@ -151,6 +156,10 @@ function buildTools() {
   }
   createIcons({
     icons: {
+      Search,
+      CaseSensitive,
+      ArrowUp,
+      ArrowDown,
       SquarePen,
       Columns2,
       Eye,
@@ -191,6 +200,16 @@ function buildTools() {
   })
 }
 buildTools()
+const search = setupSearch({
+  source: () => input,
+  layer,
+  replace,
+  notify,
+  showEditor() {
+    if (body.dataset.view === 'read')
+      view(narrow.matches || body.classList.contains('focus') ? 'edit' : 'both')
+  },
+})
 
 function historyState() {
   if (document.activeElement !== input) return
@@ -253,6 +272,7 @@ function render() {
   $('#count').textContent = lines.length + ' 行　' + [...text.replace(/\s/g, '')].length + ' 字符'
   selection()
   scroll.refresh()
+  search.refresh()
   saveDraft()
 }
 // 优先使用浏览器原生撤销栈。工具栏操作结束后焦点回到源码。
@@ -347,6 +367,7 @@ paper.onchange = (event) => {
 }
 
 function view(next) {
+  if (next === 'read') search.close()
   scroll.switchView(next)
   all('[data-mode]').forEach((btn) => btn.setAttribute('aria-pressed', btn.dataset.mode === next))
 }
@@ -490,6 +511,7 @@ function load(text, name) {
 }
 function openDocument(text, name) {
   function proceed() {
+    search.close(true)
     if (body.dataset.view === 'read') view(narrow.matches ? 'edit' : 'both')
     // 切换文档时使用新的输入控件，避免撤销跨越文档边界。
     const freshInput = input.cloneNode()
@@ -595,6 +617,20 @@ all('button[aria-label]').forEach((btn) => {
 document.addEventListener('keydown', (e) => {
   hideTip()
   if (e.isComposing || $('dialog[open]')) return
+  if (e.key === 'Escape' && !$('#search').hidden && !$(':popover-open')) {
+    e.preventDefault()
+    search.close()
+    input.focus({ preventScroll: true })
+    return
+  }
+  const findKey = e.key.toLowerCase() === 'f' || e.code === 'KeyF'
+  const replaceKey = (e.ctrlKey && e.key.toLowerCase() === 'h') || (e.metaKey && e.altKey && findKey)
+  if (!e.shiftKey && (replaceKey || ((e.ctrlKey || e.metaKey) && findKey && !e.altKey))) {
+    e.preventDefault()
+    $(':popover-open')?.hidePopover()
+    search.open(replaceKey)
+    return
+  }
   if (e.key === 'Escape' && body.classList.contains('focus') && !$(':popover-open')) $('#exit').click()
   if (!(e.ctrlKey || e.metaKey) || e.altKey) return
   const key = (e.shiftKey ? 'Shift+' : '') + e.key.toUpperCase()

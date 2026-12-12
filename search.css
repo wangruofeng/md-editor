@@ -1,0 +1,122 @@
+#find[aria-expanded='true'] {
+  background: var(--tint);
+  color: var(--accent);
+}
+#search {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 420px) auto;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px var(--edge);
+  border-bottom: 1px solid var(--line);
+  background: var(--source);
+}
+.search-row,
+.search-field {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.search-field {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2px 3px 2px 11px;
+  height: 36px;
+  gap: 7px;
+}
+.search-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--tint);
+}
+#search .search-field input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  outline: none;
+  height: 100%;
+  color: var(--ink);
+}
+#matches {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+#match-case {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 5px;
+}
+#match-case svg {
+  width: 20px;
+  height: 20px;
+}
+#replace-one,
+#replace-all {
+  padding: 0 12px;
+}
+#replace-all:disabled {
+  background: var(--muted);
+}
+#search button:not(.primary):hover:not(:disabled) {
+  background: var(--tint);
+  color: var(--accent);
+}
+body.focus:has(#search:not([hidden])) #exit {
+  display: none;
+}
+::highlight(search-match) {
+  background-color: #ffda7580;
+}
+::highlight(current-match) {
+  background-color: #f5b654;
+  color: #292114;
+}
+[data-theme='dark'] ::highlight(search-match) {
+  background-color: #d9ac374d;
+}
+@media (max-width: 760px) {
+  #search {
+    grid-template-columns: minmax(0, 1fr) 32px;
+    gap: 7px 2px;
+    padding: 8px 10px;
+  }
+  .search-row:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  #search button {
+    min-width: 30px;
+  }
+  #search .search-field input {
+    font-size: 16px;
+  }
+  .search-row {
+    gap: 2px;
+  }
+  #replace-one,
+  #replace-all {
+    padding: 0 9px;
+  }
+  .search-field {
+    padding-left: 7px;
+    gap: 3px;
+  }
+  #matches {
+    font-size: 11px;
+  }
+  body:has(#search:not([hidden])) .bar {
+    display: none;
+  }
+}
+
+@media (max-width: 365px) {
+  #name:not(:focus) {
+    text-overflow: ellipsis;
+  }
+}

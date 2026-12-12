@@ -31,6 +31,9 @@
         <button data-mode="read" aria-label="预览"><i data-lucide="eye"></i><span>预览</span></button>
       </nav>
       <div class="actions">
+        <button id="find" aria-label="查找替换" aria-controls="search" aria-expanded="false" data-key="F">
+          <i data-lucide="search"></i>
+        </button>
         <button id="theme" aria-label="切换深色模式">
           <i data-lucide="moon"></i><i data-lucide="sun"></i>
         </button>
@@ -64,6 +67,42 @@
         </button>
       </div>
     </div>
+
+    <section id="search" role="search" aria-label="查找替换" hidden>
+      <div class="search-row">
+        <div class="search-field">
+          <input
+            id="query"
+            aria-label="查找内容"
+            placeholder="查找 Markdown 源码"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+          <span id="matches" role="status" aria-live="polite"></span>
+          <button id="match-case" aria-label="区分大小写" aria-pressed="false">
+            <i data-lucide="case-sensitive"></i>
+          </button>
+        </div>
+        <button id="prev-match" aria-label="上一个匹配"><i data-lucide="arrow-up"></i></button>
+        <button id="next-match" aria-label="下一个匹配"><i data-lucide="arrow-down"></i></button>
+      </div>
+      <div class="search-row">
+        <div class="search-field">
+          <input
+            id="substitute"
+            aria-label="替换为"
+            placeholder="替换为"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+        </div>
+        <button id="replace-one">替换</button>
+        <button id="replace-all" class="primary">全部替换</button>
+      </div>
+      <button id="close-search" aria-label="关闭查找"><i data-lucide="x"></i></button>
+    </section>
 
     <main>
       <div id="editor">
