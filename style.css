@@ -323,6 +323,7 @@ article {
 #editor {
   background: var(--source);
   --gutter: clamp(54px, 4.85vw, 85px);
+  --end-padding: clamp(24px, 2.8vw, 64px);
 }
 [data-view='both'] #editor {
   flex: 0 0 var(--split);
@@ -410,7 +411,7 @@ textarea,
   margin: 0 auto;
   width: 100%;
   height: 100%;
-  padding: var(--top) clamp(24px, 2.8vw, 64px) 96px var(--gutter);
+  padding: var(--top) var(--end-padding) 96px var(--gutter);
   font: var(--size)/1.82 var(--mono);
   font-variant-ligatures: none;
   overflow-wrap: break-word;
@@ -467,8 +468,25 @@ body:not([data-view='both']) :is(#divider, #sync, #sync + .rule),
 body.focus :is(header, .bar, footer) {
   display: none;
 }
+/* 让滚动区域铺满窗口，仅限制纸面和正文的宽度。 */
+[data-view='edit'] #editor {
+  --paper-margin: max(0px, (100% - 940px) / 2);
+  background: var(--soft);
+}
+[data-theme='dark'] [data-view='edit'] #editor {
+  background: #14191a;
+}
+[data-view='edit'] #editor::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--paper-margin);
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--line);
+  pointer-events: none;
+}
 [data-view='edit'] :is(textarea, #layer) {
-  max-width: 940px;
+  padding-left: calc(var(--paper-margin) + var(--gutter));
+  padding-right: calc(var(--paper-margin) + var(--end-padding));
 }
 #exit {
   position: absolute;
@@ -819,6 +837,7 @@ kbd {
   }
   #editor {
     --gutter: 43px;
+    --end-padding: 16px;
   }
   body.focus {
     --top: 50px;
@@ -826,10 +845,6 @@ kbd {
   #exit {
     top: 9px;
     right: 9px;
-  }
-  textarea,
-  #layer {
-    padding-right: 16px;
   }
   .stats {
     gap: 9px;
