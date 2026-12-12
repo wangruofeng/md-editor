@@ -1,32 +1,90 @@
-# 简墨
+<p align="center">
+  <a href="https://md.wangruofeng007.com/"><img src="public/ink.svg" width="68" height="68" alt="简墨"></a>
+</p>
 
-[在线写作](https://md.wangruofeng007.com/) · [Cloudflare Pages 备用入口](https://rf-md-editor.pages.dev/)
+<h1 align="center">简墨</h1>
 
-简墨是一款纯前端 Markdown 编辑器。源码高亮取自 feishu2wx，预览使用 markdown-it。无需注册，正文保存在当前浏览器。
+<p align="center">
+  在浏览器里写 Markdown，实时预览排版。<br>无需注册，草稿自动保存在本机。
+</p>
 
-## 写作
+<p align="center">
+  <a href="https://md.wangruofeng007.com/"><img src="https://img.shields.io/badge/Markdown-Web-117865?style=flat-square" alt="Markdown 网页编辑器"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Vite-7-646CFF?style=flat-square" alt="Vite 7"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-51635F?style=flat-square" alt="MIT 许可证"></a>
+</p>
 
-- 点击文档名即可改名。点旁边的下拉箭头可以新建文档、打开文件或重新载入示例。
-- 桌面端可切换编辑、分栏和预览。拖动分隔线调整宽度，双击恢复等宽。分栏默认双向同步滚动，可在工具栏关闭。
-- 选中文字后使用工具栏排版。列表回车续写，空项再按回车结束。预览中勾选任务会同步修改源码。
-- 点放大镜查找 Markdown 源码，默认忽略大小写。选中文字时会自动带入查找框。按 Enter 或 Shift + Enter 切换下一个或上一个匹配，按 Esc 关闭。
-- 在替换框按 Enter 替换当前项，留空即删除。点击「全部替换」一次修改全部匹配，可一次撤销。
-- 在底栏调整字号、行号和预览字体，或开启专注模式。按 Esc 退出专注模式。
-- 手机端在顶部切换编辑和预览，点「⋯」展开更多工具，文件菜单内可切换明暗主题。
+<p align="center">
+  <strong><a href="https://md.wangruofeng007.com/">在线写作</a></strong> ·
+  <a href="#使用指南">使用指南</a> ·
+  <a href="#快捷键">快捷键</a> ·
+  <a href="#本地开发">开发</a>
+</p>
+
+<a href="https://md.wangruofeng007.com/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/split-dark.webp">
+    <img src="docs/images/split-light.webp" width="100%" alt="简墨分栏模式。左侧编辑《山间手记》的 Markdown 源码，右侧实时预览图片、引用和列表。">
+  </picture>
+</a>
+
+## 使用指南
+
+点击左上角文件名旁的箭头，选择「新建文档」，或打开本地的 `.md`、`.markdown`、`.txt` 文件。点击文件名即可改名。
+
+- **分栏预览**　左右两栏默认同步滚动，可在工具栏关闭。拖动分隔线调整宽度，双击恢复等宽。
+- **快速排版**　选中文字后用工具栏设置格式。写列表时按 `Enter` 继续下一项，在空白项再按一次退出列表。
+- **专注写作**　在底栏调整字号、行号和预览字体。点右下角的专注模式按钮隐藏工具栏，按 `Esc` 返回。
+- **手机编辑**　在顶部切换编辑和预览，点「⋯」展开排版工具。明暗主题可以在文件菜单里切换。
+
+> **编辑不会自动改写原文件。** 点击「下载 MD」另存为 Markdown 文件。当前浏览器在[主站](https://md.wangruofeng007.com/)和[备用站](https://rf-md-editor.pages.dev/)各保留一份草稿，两站不共享。换设备、换浏览器或清理数据前，请先下载备份。
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/images/find-replace.webp" width="100%" alt="在深色模式下查找「老码头」，高亮显示三处匹配中的第二处。"><br>
+      <strong>查找替换</strong><br>
+      选中词语后查找，逐处或全部替换。
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/images/checklist.webp" width="100%" alt="预览区已勾选「下载离线地图」，左侧源码同步显示为已完成。"><br>
+      <strong>任务清单</strong><br>
+      在预览中勾选任务，源码同步更新。
+    </td>
+  </tr>
+</table>
+
+## 快捷键
 
 | 操作 | macOS | Windows / Linux |
 | --- | --- | --- |
-| 查找替换 | ⌘ F | Ctrl F |
-| 定位到替换框 | ⌥ ⌘ F | Ctrl H |
-| 打开文件 | ⌘ O | Ctrl O |
-| 下载 Markdown | ⌘ S | Ctrl S |
-| 加粗、斜体 | ⌘ B、⌘ I | Ctrl B、Ctrl I |
-| 插入链接 | ⌘ K | Ctrl K |
-| 行内代码 | ⌘ E | Ctrl E |
-| 专注模式 | ⌘ Shift F | Ctrl Shift F |
+| 打开文件 | `⌘ O` | `Ctrl O` |
+| 下载文件 | `⌘ S` | `Ctrl S` |
+| 查找替换 | `⌘ F` | `Ctrl F` |
+| 跳到替换框 | `⌥ ⌘ F` | `Ctrl H` |
+| 加粗 | `⌘ B` | `Ctrl B` |
+| 斜体 | `⌘ I` | `Ctrl I` |
+| 插入链接 | `⌘ K` | `Ctrl K` |
+| 行内代码 | `⌘ E` | `Ctrl E` |
+| 专注模式 | `⌘ Shift F` | `Ctrl Shift F` |
 
-每个域名在当前浏览器中只保存一份本地草稿。更换设备、切换站点或清理浏览器数据前，请先下载备份。预览禁用原始 HTML，外链图片会向对应网站发起请求。
+在查找框按 `Enter` 找下一处，按 `Shift Enter` 回到上一处。点 `Aa` 区分大小写，按 `Esc` 关闭面板。
 
-## 开发
+在替换框按 `Enter` 修改当前项，留空即可删除匹配内容。「全部替换」可以一次撤销。
 
-使用 Node.js 22.12 或更高版本，运行 `npm ci` 安装依赖，`npm run dev` 本地开发，`npm test` 运行测试，`npm run build` 构建。Cloudflare Pages 从 `main` 分支构建并发布 `dist` 目录。
+## 本地开发
+
+推荐使用 Node.js 22.12 或更高版本。
+
+```sh
+git clone https://github.com/wangruofeng/md-editor.git
+cd md-editor
+npm ci
+npm run dev
+```
+
+打开终端显示的本地地址。运行 `npm test` 执行测试，`npm run build` 生成静态站点。Cloudflare Pages 从 `main` 分支构建，发布目录为 `dist/`。
+
+简墨是纯前端应用，源码高亮取自 feishu2wx，预览使用 markdown-it。预览禁用原始 HTML，文档中的外链图片会向对应网站发起请求。
+
+[MIT 许可证](LICENSE) · © 2026 feishu2wx Contributors
