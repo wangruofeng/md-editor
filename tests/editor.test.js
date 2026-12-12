@@ -1,8 +1,8 @@
-import { findMatches, batchEdit } from './search.js'
+import { findMatches, batchEdit } from '../src/editor/search.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { change, continuation, paragraph } from './formatting.js'
-import { preview } from './preview.js'
+import { change, continuation, paragraph } from '../src/editor/formatting.js'
+import { preview } from '../src/editor/preview.js'
 
 function apply(text, [start, end, inserted]) {
   return text.slice(0, start) + inserted + text.slice(end)

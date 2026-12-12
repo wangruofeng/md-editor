@@ -85,6 +85,20 @@ npm run dev
 
 打开终端显示的本地地址。运行 `npm test` 执行测试，`npm run build` 生成静态站点。Cloudflare Pages 从 `main` 分支构建，发布目录为 `dist/`。
 
+### 目录结构
+
+```text
+├── index.html       Vite 页面入口
+├── src/
+│   ├── main.js      应用入口与界面交互
+│   ├── editor/      排版、源码高亮、查找替换和实时预览
+│   ├── styles/      编辑器和预览样式
+│   └── samples/     示例文档与旧版示例（用于识别未修改的草稿）
+├── public/          图标和示例插图
+├── tests/           自动化测试
+└── docs/images/     README 截图
+```
+
 简墨是纯前端应用，源码高亮取自 feishu2wx，预览使用 markdown-it。预览禁用原始 HTML，文档中的外链图片会向对应网站发起请求。
 
 [MIT 许可证](LICENSE) · © 2026 feishu2wx Contributors

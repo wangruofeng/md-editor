@@ -41,12 +41,12 @@ import {
   X,
   Plus,
 } from 'lucide'
-import { tokenizeMarkdown } from './mdSourceHighlight'
-import { setupSearch } from './search'
-import { change, continuation, paragraph } from './formatting'
-import { connectScroll, preview } from './preview'
-import sample from './sample.md?raw'
-import previousSample from './sample-v1.md?raw'
+import { tokenizeMarkdown } from './editor/mdSourceHighlight'
+import { setupSearch } from './editor/search'
+import { change, continuation, paragraph } from './editor/formatting'
+import { connectScroll, preview } from './editor/preview'
+import sample from './samples/sample.md?raw'
+import previousSample from './samples/sample-v1.md?raw'
 
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => document.querySelectorAll(selector)
