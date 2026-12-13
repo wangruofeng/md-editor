@@ -62,6 +62,9 @@
           <span class="toggle"></span>同步滚动
         </button>
         <span class="rule"></span>
+        <button id="paste" aria-label="粘贴导入">
+          <i data-lucide="clipboard-paste"></i><span>粘贴导入</span>
+        </button>
         <button id="copy" aria-label="复制源码">
           <i data-lucide="copy"></i><i data-lucide="check"></i><span>复制源码</span>
         </button>
@@ -113,7 +116,7 @@
           autocapitalize="off"
           autocomplete="off"
           autocorrect="off"
-          placeholder="从这里开始写作…"
+          placeholder="开始写作，或拖入 Markdown 文件…"
         ></textarea>
       </div>
       <div
@@ -171,6 +174,7 @@
       <button id="new"><i data-lucide="file-plus-2"></i>新建文档</button>
       <button id="rename"><i data-lucide="pencil"></i>重命名</button>
       <button id="import"><i data-lucide="folder-open"></i>打开文件</button>
+      <button id="paste-menu"><i data-lucide="clipboard-paste"></i>粘贴导入</button>
       <button id="example"><i data-lucide="book-open"></i>载入示例</button>
       <hr />
       <button id="night"><i data-lucide="moon"></i>切换明暗</button>
@@ -207,6 +211,31 @@
         /></label>
         <div class="dialog-actions">
           <button type="button" data-close>取消</button><button class="primary">插入</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="drop-zone" role="status" hidden>
+      <i data-lucide="file-input"></i>
+      <strong>松开即可导入</strong>
+      <span>Markdown 文本或单个 .md、.markdown、.txt 文件</span>
+    </div>
+    <dialog id="manual-paste" aria-labelledby="paste-title">
+      <form>
+        <h2>
+          <span id="paste-title">粘贴导入</span>
+          <button type="button" aria-label="关闭" data-close><i data-lucide="x"></i></button>
+        </h2>
+        <textarea
+          id="paste-text"
+          aria-label="待导入的 Markdown"
+          placeholder="在这里粘贴 Markdown 源码…"
+          spellcheck="false"
+          autocapitalize="off"
+          autofocus
+        ></textarea>
+        <div class="dialog-actions">
+          <button type="button" data-close>取消</button>
+          <button class="primary" disabled>导入文档</button>
         </div>
       </form>
     </dialog>

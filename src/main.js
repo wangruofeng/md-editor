@@ -8,6 +8,8 @@ import {
   Columns2,
   Eye,
   FolderOpen,
+  ClipboardPaste,
+  FileInput,
   Download,
   Copy,
   Bold,
@@ -42,6 +44,7 @@ import {
   Plus,
 } from 'lucide'
 import { tokenizeMarkdown } from './editor/mdSourceHighlight'
+import { setupImport } from './editor/import'
 import { setupSearch } from './editor/search'
 import { change, continuation, paragraph } from './editor/formatting'
 import { connectScroll, preview } from './editor/preview'
@@ -50,7 +53,7 @@ import previousSample from './samples/sample-v1.md?raw'
 
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => document.querySelectorAll(selector)
-let input = $('textarea'),
+let input = $('#editor textarea'),
   title = $('#name')
 const layer = $('#layer'),
   paper = $('#paper')
@@ -164,6 +167,8 @@ function buildTools() {
       Columns2,
       Eye,
       FolderOpen,
+      ClipboardPaste,
+      FileInput,
       Download,
       Copy,
       Bold,
@@ -535,21 +540,10 @@ function openDocument(text, name) {
   }
   confirm.showModal()
 }
-const file = $('[type=file]')
-$('#open').onclick = $('#import').onclick = () => file.click()
+setupImport({ openDocument, notify, replace })
 $('#rename').onclick = () => title.focus()
 $('#new').onclick = () => openDocument('', '未命名.md')
 $('#load-sample').onclick = $('#example').onclick = () => openDocument(sample, sampleName)
-file.onchange = async () => {
-  const item = file.files[0]
-  file.value = ''
-  if (!item) return
-  try {
-    openDocument(await item.text(), item.name)
-  } catch {
-    notify('文件读取失败')
-  }
-}
 
 function place(el, anchor) {
   const rect = anchor.getBoundingClientRect()

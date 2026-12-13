@@ -1,6 +1,7 @@
 @import './tokens.css';
 @import './paper.css';
 @import './search.css';
+@import './import.css';
 
 :root {
   color-scheme: light;
@@ -294,7 +295,7 @@ nav button[aria-pressed='true'] {
 [aria-checked='true'] .toggle::after {
   transform: translateX(11px);
 }
-#copy svg {
+:is(#copy, #paste) svg {
   width: 16px;
 }
 #copy.done,
@@ -374,16 +375,17 @@ article {
   scrollbar-gutter: stable;
 }
 /* 分栏只在最右侧显示滚动条，保留源码区的滚动和键盘操作。 */
-[data-view='both'] :is(textarea, #layer) {
+[data-view='both'] :is(#editor textarea, #layer) {
   scrollbar-width: none;
   scrollbar-gutter: auto;
 }
-[data-view='both'] :is(textarea, #layer)::-webkit-scrollbar {
+[data-view='both'] :is(#editor textarea, #layer)::-webkit-scrollbar {
   display: none;
 }
 
 @media (forced-colors: none) {
-  main {
+  main,
+  #manual-paste {
     --scroll-thumb: color-mix(in srgb, var(--muted) 26%, transparent);
   }
   :is(textarea, #layer, article)::-webkit-scrollbar {
@@ -405,7 +407,7 @@ article {
   }
 }
 /* 两层文字的换行、行高和滚动条必须完全一致。 */
-textarea,
+#editor textarea,
 #layer {
   position: absolute;
   inset: 0;
@@ -422,7 +424,7 @@ textarea,
   overflow: auto;
   color: var(--text);
 }
-textarea {
+#editor textarea {
   display: block;
   resize: none;
   outline: 0;
@@ -432,7 +434,7 @@ textarea {
 textarea::placeholder {
   color: var(--muted);
 }
-textarea::selection {
+#editor textarea::selection {
   color: transparent;
   background: #2bb28e44;
 }
@@ -485,7 +487,7 @@ body.focus :is(header, .bar, footer) {
   box-shadow: 0 0 0 1px var(--line);
   pointer-events: none;
 }
-[data-view='edit'] :is(textarea, #layer) {
+[data-view='edit'] :is(#editor textarea, #layer) {
   padding-left: calc(var(--paper-margin) + var(--gutter));
   padding-right: calc(var(--paper-margin) + var(--end-padding));
 }
@@ -709,6 +711,9 @@ kbd {
   transform: translate(-50%, 0);
 }
 @media (max-width: 1060px) {
+  #paste span {
+    display: none;
+  }
   #tools {
     gap: 1px;
   }
@@ -804,7 +809,7 @@ kbd {
     height: 31px;
   }
   nav svg,
-  #copy svg {
+  :is(#copy, #paste) svg {
     width: 18px;
     height: 18px;
   }
@@ -833,6 +838,7 @@ kbd {
     min-width: 55px;
   }
   #tools button,
+  #paste,
   #copy {
     height: 40px;
   }
@@ -895,7 +901,7 @@ kbd {
   #layer {
     visibility: hidden;
   }
-  textarea {
+  #editor textarea {
     color: CanvasText;
   }
 }
