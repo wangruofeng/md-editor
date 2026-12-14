@@ -184,3 +184,38 @@ article tr:last-child td {
     font-size: 1.88em;
   }
 }
+
+.properties {
+  margin-bottom: 1.5em;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--source);
+  font: 14px/1.6 var(--ui);
+}
+.properties summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+.property {
+  margin-top: 9px;
+  display: grid;
+  grid-template-columns: min(30%, 132px) minmax(0, 1fr);
+  gap: 12px;
+}
+.property > span {
+  color: var(--muted);
+}
+.property > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  white-space: pre-wrap;
+}
+.property > div > span:not(:only-child) {
+  padding: 0 8px;
+  background: var(--tint);
+  border-radius: 6px;
+  color: var(--accent);
+}

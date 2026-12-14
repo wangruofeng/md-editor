@@ -1,3 +1,5 @@
+import { frontMatter } from './frontMatter.js'
+
 const formats = /\.(md|markdown|txt)$/i
 
 export function markdownDocument(raw, filename) {
@@ -6,9 +8,11 @@ export function markdownDocument(raw, filename) {
   if (filename) return { text, name: filename }
   if (!text.trim()) throw new Error('没有可导入的文本')
 
-  // 仅从开头的标题推断文件名，不修改源码里的缩进、尾空格或换行。
-  const heading = text.match(/^(?:[ \t]*\n)* {0,3}#{1,6}[ \t]+([^\n]+)/)?.[1] || ''
-  const title = heading
+  // 从文章属性或开头的标题推断文件名，不修改源码里的缩进、尾空格或换行。
+  const meta = frontMatter(text)
+  const heading = (meta?.body ?? text).match(/^(?:[ \t]*\n)* {0,3}#{1,6}[ \t]+([^\n]+)/)?.[1] || ''
+  const field = meta?.fields.title
+  const title = (typeof field === 'string' && field.trim() ? field : heading)
     .replace(/[ \t]+#+[ \t]*$/, '')
     .replace(/[\\/:*?"<>|\x00-\x1f]/g, ' ')
     .replace(/\s+/g, ' ')

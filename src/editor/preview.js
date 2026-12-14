@@ -1,3 +1,5 @@
+import { frontMatter } from './frontMatter.js'
+
 import MarkdownIt from 'markdown-it'
 
 const md = new MarkdownIt({ html: false, linkify: true })
@@ -27,11 +29,31 @@ md.renderer.rules.link_open = (tokens, i, options, env, self) => {
   return self.renderToken(tokens, i, options)
 }
 
+function properties(fields) {
+  const escape = md.utils.escapeHtml
+  const rows = Object.entries(fields).map(([key, value]) => {
+    const values = Array.isArray(value) && value.length ? value : [value]
+    const items = values.map((item) => {
+      const label = item == null || item === '' ? '—' : typeof item === 'string' ? item : JSON.stringify(item)
+      return '<span>' + escape(label) + '</span>'
+    })
+    return '<div class="property"><span>' + escape(key) + '</span><div>' + items.join('') + '</div></div>'
+  })
+  return (
+    '<details class="properties" open><summary>文章属性 · ' +
+    rows.length +
+    '</summary>' +
+    rows.join('') +
+    '</details>'
+  )
+}
+
 export function preview(text) {
   // 每个数组项对应一个顶层 DOM 节点，块内部仍由 markdown-it 处理。
   const env = {}
-  const tokens = md.parse(text, env)
-  const blocks = []
+  const meta = frontMatter(text)
+  const tokens = md.parse(meta?.body ?? text, env)
+  const blocks = meta ? [properties(meta.fields)] : []
   let first = 0
   for (let i = 0; i < tokens.length; i++) {
     if (tokens[i].level !== 0 || tokens[i].nesting === 1) continue
